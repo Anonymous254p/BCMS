@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard | BurialCMS</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-heart-pulse-fill"></i> BurialCMS Portal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#memberNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="memberNavbar">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-3 text-white">
+                    <small>Welcome, <strong id="nav-member-name">Member</strong></small>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <!-- Member Profile Header Card -->
+    <div class="card shadow-sm border-0 bg-white p-4 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8 d-flex align-items-center">
+                <div class="p-3 bg-success bg-opacity-10 rounded-circle text-success me-3">
+                    <i class="bi bi-person-badge fs-1"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold mb-1" id="profile-name">Loading Profile...</h3>
+                    <p class="text-muted mb-0">
+                        Burial ID: <code class="text-success fw-bold fs-6" id="profile-id">----</code> 
+                        <span class="mx-2">|</span> 
+                        Phone: <span id="profile-phone">----</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fs-6 border border-success border-opacity-25" id="profile-status">Active Member</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Left Panel: Quick Contribution Form -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-wallet2 text-success me-2"></i>Make Contribution</h5>
+                    <p class="text-muted small">Enter your contribution amount. We will simulate an M-Pesa STK Push sequence to process your contribution instantly.</p>
+                    
+                    <form id="contributionForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Amount to Contribute (KES)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light fw-bold">KES</span>
+                                <input type="number" class="form-control form-control-lg" id="contributionAmount" placeholder="e.g. 1000" min="100" required>
+                            </div>
+                            <div class="form-text">Minimum contribution amount is KES 100.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Payment Phone Number</label>
+                            <input type="text" class="form-control" id="contributionPhone" placeholder="e.g. 0712345678" required>
+                            <div class="form-text">Enter the M-Pesa phone number to receive the prompt.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                            <i class="bi bi-phone-vibrate"></i> Send STK Push Prompt
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Statement & Contribution History -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-success me-2"></i>My Contribution Statement</h5>
+                        <div class="d-flex gap-2 align-items-center">
+                            <span class="badge bg-light text-dark border p-2">Total Paid: <strong class="text-success" id="total-contributed">KES 0</strong></span>
+                            <button class="btn btn-outline-success btn-sm fw-bold" onclick="printStatement()">
+                                <i class="bi bi-printer-fill"></i> Print Statement
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Statement Table -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>M-Pesa Code</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contribution-history-body">
+                                <!-- JS will populate rows dynamically here -->
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                        No contributions found yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STK Push Simulation Modal -->
+<div class="modal fade" id="memberMpesaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-body p-4 text-center">
+                <div class="spinner-border text-success mb-3" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h4 class="fw-bold text-success">Processing Payment...</h4>
+                <p class="text-muted">A dynamic M-Pesa checkout prompt has been sent to <strong id="memberTargetPhone">07XXXXXXXX</strong>.</p>
+                <hr>
+                <div class="text-start bg-light p-3 rounded border">
+                    <div class="stk-step active mb-2" id="m-step-auth">
+                        <i class="bi bi-circle me-3"></i> Authenticating secure handshake...
+                    </div>
+                    <div class="stk-step mb-2" id="m-step-push">
+                        <i class="bi bi-circle me-3"></i> Requesting STK push stream...
+                    </div>
+                    <div class="stk-step mb-2" id="m-step-pin">
+                        <i class="bi bi-circle me-3"></i> Awaiting User PIN input...
+                    </div>
+                    <div class="stk-step" id="m-step-confirm">
+                        <i class="bi bi-circle me-3"></i> Committing payment callback...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-success text-white text-center py-3 mt-5">
+    © 2026 Burial Contribution Management System | Member Portal
+</footer>
+
+<!-- JS Links -->
+<script src="assets/js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

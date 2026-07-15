@@ -1,0 +1,46 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#f8f9fa;
+}
+
+.hero{
+    padding:90px 0;
+    background:#eef8f1;
+}
+
+.hero h1{
+    color:#198754;
+}
+
+.card{
+    border:none;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+footer{
+    margin-top:40px;
+}
+.card{
+    border-radius:20px;
+}
+
+.form-control{
+    height:48px;
+}
+
+.btn{
+    height:48px;
+    font-weight:600;
+}
+
+.bg-success{
+    background:linear-gradient(135deg,#198754,#146c43)!important;
+}
+
+a{
+    text-decoration:none;
+}
